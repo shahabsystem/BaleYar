@@ -35,6 +35,3 @@
 - این نسخه از روی اعلان، متن و عنوان را استخراج می‌کند؛ اگر اعلان‌ها پنهان، گروه‌بندی، بی‌متن یا دارای Reply نبودند، پاسخ نمی‌دهد.
 - برای جلوگیری از تکرار، متن اخیر هر اعلان در SharedPreferences ثبت می‌شود.
 - این پروژه Build-ready است اما در این محیط APK را کامپایل و روی گوشی واقعی آزمایش نکرده‌ایم. CI فایل APK را پس از Build موفق به Artifact می‌گذارد.
-
-## GitHub Actions
-فایل Workflow در مسیر `.github/workflows/android-apk.yml` است. در مخزن GitHub همه فایل‌های داخل این پوشه پروژه را در ریشه مخزن آپلود کنید (پوشه `.github` هم لازم است)، روی `main` commit کنید، سپس Actions → BaleYar Android APK → Run workflow. بعد از موفقیت از Artifacts فایل `BaleYar-debug-apk` را دریافت کنید.
