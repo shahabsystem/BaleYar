@@ -26,18 +26,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # فقط platform-tools نصب می‌شود؛ پکیج قدیمی SDK به نام tools حذف شده است.
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+      - name: Set up Android SDK (no legacy tools package)
+        uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Install Android SDK platform and build tools
+      - name: Install Android platform and build tools
         shell: bash
         run: |
           set -euo pipefail
@@ -50,5 +49,6 @@ jobs:
           set -euo pipefail
           gradle --no-daemon --stacktrace assembleDebug
 
-      - name: Verify APK exists
+      - name: Check APK output
         shell: bash
+        run: |
